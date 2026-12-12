@@ -125,6 +125,7 @@ $wishlist_ids = array_map(
   <div class="hero mb-4 position-relative">
     <?php if ($game_baru): ?>
       <?php if (!empty($game_baru["gambar"])): ?>
+        <div class="hero-bg-blur" style="background-image:url('../uploads/<?= htmlspecialchars($game_baru["gambar"]) ?>')"></div>
         <img src="../uploads/<?= htmlspecialchars($game_baru["gambar"]) ?>" alt="" class="hero-img">
       <?php else: ?>
         <div class="cover-kosong hero-cover">🎮</div>
@@ -148,7 +149,8 @@ $wishlist_ids = array_map(
   </div>
 
   <div class="d-flex justify-content-between align-items-center mb-3">
-    <h4>Daftar Game</h4>
+    <h4>Bestsellers</h4>
+    <a href="index.php" class="btn btn-sm btn-outline-secondary">View all</a>
   </div>
 
   <form method="get" class="mb-4">
@@ -182,13 +184,13 @@ $wishlist_ids = array_map(
     </div>
   <?php endif; ?>
 
-  <div class="row g-3">
+  <div class="row row-cols-2 row-cols-lg-5 g-3">
     <?php while ($g = $games->fetch_assoc()): ?>
-      <div class="col-md-4">
+      <div class="col">
         <div class="card h-100 shadow-sm">
           <?php if (!empty($g["gambar"])): ?>
             <img src="../uploads/<?= htmlspecialchars($g["gambar"]) ?>"
-                 class="card-img-top" style="height:180px; object-fit:cover;" alt=""
+                 class="card-img-top" alt=""
                  onerror="this.outerHTML='<div class=&quot;cover-kosong&quot;>🎮</div>'">
           <?php else: ?>
           <div class="cover-kosong">🎮</div>
@@ -196,7 +198,6 @@ $wishlist_ids = array_map(
           <div class="card-body">
             <?= badge_genre($g["genre"]) ?>
             <h5 class="card-title"><a href="detail.php?id=<?= (int) $g["id"] ?>" class="stretched-link"><?= htmlspecialchars($g["judul"]) ?></a></h5>
-            <p class="card-text text-muted"><?= htmlspecialchars($g["deskripsi"]) ?></p>
             <p class="fw-bold"><?= rupiah($g["harga"]) ?></p>
           </div>
           <div class="card-footer bg-white d-flex flex-wrap gap-2 align-items-center">

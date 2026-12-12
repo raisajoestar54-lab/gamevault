@@ -1,0 +1,18 @@
+UPDATE games SET gambar='resident-evil-village.png' WHERE judul='Resident Evil Village';
+UPDATE games SET gambar='silenthill-2.png' WHERE judul='Silent Hill 2';
+UPDATE games SET gambar='outlast.jpg' WHERE judul='Outlast';
+UPDATE games SET gambar='left-4-dead-2.png' WHERE judul='Left 4 Dead 2';
+UPDATE games SET gambar='the-withcer-3.png' WHERE judul='The Witcher 3: Wild Hunt';
+UPDATE games SET gambar='elden-ring.png' WHERE judul='Elden Ring';
+UPDATE games SET gambar='hollow-knight.png' WHERE judul='Hollow Knight';
+UPDATE games SET gambar='grand-theft-auto-5.png' WHERE judul='Grand Theft Auto V';
+UPDATE games SET gambar='doom-eternal.png' WHERE judul='Doom Eternal';
+UPDATE games SET gambar='counter-strike-2.png' WHERE judul='Counter-Strike 2';
+UPDATE games SET gambar='forza-horizon-5.png' WHERE judul='Forza Horizon 5';
+UPDATE games SET gambar='fc-24.png' WHERE judul='EA Sports FC 24';
+UPDATE games SET gambar='civilization-vi.jpg' WHERE judul='Civilization VI';
+UPDATE games SET gambar='cities-skylines.png' WHERE judul='Cities: Skylines';
+UPDATE games SET gambar='stardew-valley.png' WHERE judul='Stardew Valley';
+UPDATE games SET gambar='terraria.png' WHERE judul='Terraria';
+UPDATE games SET gambar='portal2.png' WHERE judul='Portal 2';
+UPDATE games SET gambar=NULL WHERE judul='Minecraft';

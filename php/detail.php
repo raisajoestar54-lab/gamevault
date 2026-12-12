@@ -20,6 +20,15 @@ if (!$game) {
 }
 
 
+$judul_slug = trim(preg_replace('/[^a-z0-9]+/', '-', strtolower((string) $game["judul"])), '-');
+$slug_path = __DIR__ . "/../uploads/" . $judul_slug . ".jpg";
+if ($judul_slug !== "" && file_exists($slug_path)) {
+    $cover_banner = "../uploads/" . $judul_slug . ".jpg";
+} else {
+    $cover_banner = !empty($game["gambar"]) ? "../uploads/" . htmlspecialchars($game["gambar"]) : "";
+}
+
+
 $stmt = $conn->prepare("SELECT id FROM library WHERE user_id = ? AND game_id = ?");
 $stmt->bind_param("ii", $user_id, $id);
 $stmt->execute();
@@ -41,9 +50,9 @@ $sudah_punya = $stmt->get_result()->num_rows > 0;
   <a href="index.php" class="btn btn-link px-0">&larr; Kembali</a>
 
   <div class="card shadow-sm mt-2">
-    <?php if (!empty($game["gambar"])): ?>
-  <img src="../uploads/<?= htmlspecialchars($game["gambar"]) ?>"
-       class="card-img-top" style="max-height:300px; object-fit:cover;" alt="">
+    <?php if ($cover_banner): ?>
+  <img src="<?= $cover_banner ?>"
+       class="card-img-top" style="aspect-ratio:460/215; object-fit:cover;" alt="">
 <?php endif; ?>
     <div class="card-body">
       <div><?= badge_genre($game["genre"]) ?></div>
