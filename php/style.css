@@ -333,3 +333,26 @@ h5 { font-weight: 700; }
   * { animation: none !important; transition: none !important; }
   .card.h-100::after { display: none; }
 }
+
+/* ===== Detail page ===== */
+.banner {
+  position: relative; overflow: hidden; border-radius: 16px;
+  background: #000;
+}
+.banner-img {
+  width: 100%; display: block;
+  aspect-ratio: 460/215; object-fit: cover;
+}
+.cover-klein {
+  width: 120px; height: 160px; object-fit: cover;
+  border-radius: 8px; flex-shrink: 0;
+}
+.deskripsi-box { line-height: 1.6; }
+.deskripsi-sembunyi { display: inline; }
+.btn-readmore {
+  color: var(--btn-blue); text-decoration: none; font-weight: 600;
+  font-size: .95rem; display: inline-block; margin-top: .5rem;
+}
+.btn-readmore:hover { text-decoration: underline; }
+.screenshot-img { border-radius: 8px; background: #000; }
+.sticky-top { top: 70px; }
