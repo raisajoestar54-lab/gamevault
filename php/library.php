@@ -44,7 +44,7 @@ $hasil = $stmt->get_result();
         <div class="col-md-4">
           <div class="card h-100 shadow-sm">
             <?php if (!empty($g["gambar"])): ?>
-              <img src="uploads/<?= htmlspecialchars($g["gambar"]) ?>"
+              <img src="../uploads/<?= htmlspecialchars($g["gambar"]) ?>"
                    class="card-img-top" style="height:180px; object-fit:cover;" alt=""
                    onerror="this.outerHTML='<div class=&quot;cover-kosong&quot;>🎮</div>'">
             <?php else: ?>

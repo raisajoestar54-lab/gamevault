@@ -107,7 +107,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       <label class="form-label">Gambar (kosongkan kalau tidak mau mengganti)</label>
       <?php if (!empty($game["gambar"])): ?>
         <div class="mb-2">
-          <img src="uploads/<?= htmlspecialchars($game["gambar"]) ?>" alt="" style="max-height:120px; border-radius:6px;">
+          <img src="../uploads/<?= htmlspecialchars($game["gambar"]) ?>" alt="" style="max-height:120px; border-radius:6px;">
         </div>
       <?php endif; ?>
       <input type="file" name="gambar" class="form-control" accept="image/jpeg,image/png,image/webp">

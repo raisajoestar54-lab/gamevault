@@ -42,7 +42,7 @@ $sudah_punya = $stmt->get_result()->num_rows > 0;
 
   <div class="card shadow-sm mt-2">
     <?php if (!empty($game["gambar"])): ?>
-  <img src="uploads/<?= htmlspecialchars($game["gambar"]) ?>"
+  <img src="../uploads/<?= htmlspecialchars($game["gambar"]) ?>"
        class="card-img-top" style="max-height:300px; object-fit:cover;" alt="">
 <?php endif; ?>
     <div class="card-body">

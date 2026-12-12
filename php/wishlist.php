@@ -63,7 +63,7 @@ $games = $stmt->get_result();
                     <div class="card h-100 shadow-sm">
 
                         <?php if (!empty($g["gambar"])): ?>
-                            <img src="uploads/<?= htmlspecialchars($g["gambar"]) ?>"
+                            <img src="../uploads/<?= htmlspecialchars($g["gambar"]) ?>"
                                  class="card-img-top"
                                  style="height:180px;object-fit:cover;"
                                  alt=""

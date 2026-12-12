@@ -121,35 +121,35 @@ $wishlist_ids = array_map(
     $total_game = (int) $conn->query("SELECT COUNT(*) AS n FROM games")->fetch_assoc()["n"];
     $game_baru  = $conn->query("SELECT id, judul, harga, gambar FROM games ORDER BY id DESC LIMIT 1")->fetch_assoc();
   ?>
-  <div class="hero mb-4">
-    <div>
-      <h2>Temukan game favoritmu</h2>
-      <p>Beli, kumpulkan, dan mainkan. Semua game ada di satu tempat.</p>
-      <div class="hero-stat">
-        <div><b><?= $total_game ?></b><span>Game</span></div>
-        <div><b><?= count($dimiliki) ?></b><span>Koleksimu</span></div>
-        <div><b><?= count($wishlist_ids) ?></b><span>Wishlist</span></div>
-      </div>
-    </div>
 
+  <div class="hero mb-4 position-relative">
     <?php if ($game_baru): ?>
-      <a href="detail.php?id=<?= (int) $game_baru["id"] ?>" class="hero-baru">
+      <?php if (!empty($game_baru["gambar"])): ?>
+        <img src="../uploads/<?= htmlspecialchars($game_baru["gambar"]) ?>" alt="" class="hero-img">
+      <?php else: ?>
+        <div class="cover-kosong hero-cover">🎮</div>
+      <?php endif; ?>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="hero-label">Game Terbaru</span>
+        <h2><?= htmlspecialchars($game_baru["judul"]) ?></h2>
+        <p>Beli dan mainkan sekarang.</p>
+        <a href="detail.php?id=<?= (int) $game_baru["id"] ?>" class="btn btn-primary">Beli Sekarang</a>
         <?php if (!empty($game_baru["gambar"])): ?>
-          <img src="uploads/<?= htmlspecialchars($game_baru["gambar"]) ?>" alt=""
-               onerror="this.outerHTML='<div class=&quot;cover-kosong&quot;>🎮</div>'">
-        <?php else: ?>
-          <div class="cover-kosong">🎮</div>
-        <?php endif; ?>
-        <div>
-          <small>Game terbaru</small>
-          <strong><?= htmlspecialchars($game_baru["judul"]) ?></strong>
           <span><?= rupiah($game_baru["harga"]) ?></span>
-        </div>
-      </a>
+        <?php endif; ?>
+      </div>
     <?php endif; ?>
+    <div class="hero-stats">
+      <div><b><?= $total_game ?></b><span>Game</span></div>
+      <div><b><?= count($dimiliki) ?></b><span>Koleksimu</span></div>
+      <div><b><?= count($wishlist_ids) ?></b><span>Wishlist</span></div>
+    </div>
   </div>
 
-  <h4 class="mb-3">Daftar Game</h4>
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4>Daftar Game</h4>
+  </div>
 
   <form method="get" class="mb-4">
     <div class="d-flex flex-wrap gap-2 mb-3">
@@ -187,7 +187,7 @@ $wishlist_ids = array_map(
       <div class="col-md-4">
         <div class="card h-100 shadow-sm">
           <?php if (!empty($g["gambar"])): ?>
-            <img src="uploads/<?= htmlspecialchars($g["gambar"]) ?>"
+            <img src="../uploads/<?= htmlspecialchars($g["gambar"]) ?>"
                  class="card-img-top" style="height:180px; object-fit:cover;" alt=""
                  onerror="this.outerHTML='<div class=&quot;cover-kosong&quot;>🎮</div>'">
           <?php else: ?>
