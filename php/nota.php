@@ -15,26 +15,29 @@ $stmt = $conn->prepare(
 $stmt->bind_param("ii", $id, $user_id);
 $stmt->execute();
 $nota = $stmt->get_result()->fetch_assoc();
+$stmt->close();
 
 if (!$nota) {
     header("Location: riwayat.php");
     exit;
 }
 
-$stmt = $conn->prepare(
+$stmt2 = $conn->prepare(
     "SELECT g.judul, ti.harga
      FROM transaction_items ti
      JOIN games g ON g.id = ti.game_id
      WHERE ti.transaction_id = ?
      ORDER BY ti.id"
 );
-$stmt->bind_param("i", $id);
-$stmt->execute();
-$item = [];
-$res = $stmt->get_result();
+$stmt2->bind_param("i", $id);
+$stmt2->execute();
+$daftar_game = [];
+$res = $stmt2->get_result();
 while ($row = $res->fetch_assoc()) {
-    $item[] = $row;
+    $daftar_game[] = $row;
 }
+$stmt2->close();
+
 
 $bulan = [1 => "Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
 $waktu = strtotime($nota["tanggal"]);
@@ -105,7 +108,7 @@ $no_nota = "GV-" . str_pad((string) $nota["id"], 6, "0", STR_PAD_LEFT);
         <tr><th>Game</th><th class="kanan">Harga</th></tr>
       </thead>
       <tbody>
-        <?php foreach ($item as $it): ?>
+        <?php foreach ($daftar_game as $it): ?>
           <tr>
             <td><?= htmlspecialchars($it["judul"]) ?></td>
             <td class="kanan"><?= rupiah($it["harga"]) ?></td>
