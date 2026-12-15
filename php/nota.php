@@ -30,7 +30,11 @@ $stmt = $conn->prepare(
 );
 $stmt->bind_param("i", $id);
 $stmt->execute();
-$item = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+$item = [];
+$res = $stmt->get_result();
+while ($row = $res->fetch_assoc()) {
+    $item[] = $row;
+}
 
 $bulan = [1 => "Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
 $waktu = strtotime($nota["tanggal"]);
@@ -44,11 +48,12 @@ $no_nota = "GV-" . str_pad((string) $nota["id"], 6, "0", STR_PAD_LEFT);
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nota <?= htmlspecialchars($no_nota) ?></title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <link href="style.css" rel="stylesheet">
   <script src="app.js" defer></script>
   <style>
     .nota { position: relative; max-width: 540px; margin: 0 auto; padding: 28px 30px; border-radius: 14px;
-            background: #fffdf7; color: #1c1a14; box-shadow: 0 18px 50px rgba(0, 0, 0, .45); }
+            background: #fffdf7; color: #1c1a14; }
     .nota-kop { display: flex; justify-content: space-between; align-items: center; gap: 1rem;
                 padding-bottom: 14px; margin-bottom: 14px; border-bottom: 2px dashed #d8c78b; }
     .nota-logo { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; color: #8a6d1c; }

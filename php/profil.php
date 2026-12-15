@@ -76,6 +76,7 @@ $is_admin = $akun["role"] === "admin";
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Profil Saya</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <link href="style.css" rel="stylesheet">
   <script src="app.js" defer></script>
   <style>
@@ -104,33 +105,31 @@ $is_admin = $akun["role"] === "admin";
 
   <div class="row g-3">
     <div class="col-lg-6">
-      <div class="card shadow-sm">
-        <div class="card-body">
-          <div class="profil-kepala">
-            <div class="avatar"><?= htmlspecialchars($inisial) ?></div>
-            <div>
-              <p class="profil-nama"><?= htmlspecialchars($akun["nama"]) ?></p>
-              <div class="profil-email"><?= htmlspecialchars($akun["email"]) ?></div>
-            </div>
+      <div class="profile-info mb-4">
+        <div class="profil-kepala">
+          <div class="avatar"><?= htmlspecialchars($inisial) ?></div>
+          <div>
+            <p class="profil-nama"><?= htmlspecialchars($akun["nama"]) ?></p>
+            <div class="profil-email"><?= htmlspecialchars($akun["email"]) ?></div>
           </div>
+        </div>
 
-          <dl class="info-akun">
-            <dt>Peran</dt>
-            <dd><span class="badge text-bg-secondary"><?= $is_admin ? "Admin" : "User" ?></span></dd>
-            <dt>Saldo</dt>
-            <dd><?= rupiah($akun["saldo"]) ?></dd>
-          </dl>
+        <dl class="info-akun">
+          <dt>Peran</dt>
+          <dd><span class="badge text-bg-secondary"><?= $is_admin ? "Admin" : "User" ?></span></dd>
+          <dt>Saldo</dt>
+          <dd><?= rupiah($akun["saldo"]) ?></dd>
+        </dl>
 
-          <div class="row g-2">
-            <?php foreach ($ringkasan as [$label, $nilai]): ?>
-              <div class="col-6">
-                <div class="ringkas">
-                  <div class="stat-label"><?= htmlspecialchars($label) ?></div>
-                  <div class="stat-angka"><?= htmlspecialchars($nilai) ?></div>
-                </div>
+        <div class="row g-2">
+          <?php foreach ($ringkasan as [$label, $nilai]): ?>
+            <div class="col-6">
+              <div class="ringkas">
+                <div class="stat-label"><?= htmlspecialchars($label) ?></div>
+                <div class="stat-angka"><?= htmlspecialchars($nilai) ?></div>
               </div>
-            <?php endforeach; ?>
-          </div>
+            </div>
+          <?php endforeach; ?>
         </div>
       </div>
     </div>

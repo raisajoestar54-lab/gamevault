@@ -16,7 +16,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $_SESSION["user_id"] = $user["id"];
         $_SESSION["nama"]    = $user["nama"];
         $_SESSION["role"]    = $user["role"];
-        header("Location: index.php");
+
+        $kembali = $_SESSION["return_to"] ?? "index.php";
+        unset($_SESSION["return_to"]);
+        header("Location: " . $kembali);
         exit;
     } else {
         $error = "Email atau password salah.";
@@ -28,35 +31,44 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Login</title>
+  <title>Login - Game Vault</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="style.css" rel="stylesheet">
   <script src="app.js" defer></script>
 </head>
-<body class="bg-light">
-<div class="container py-5" style="max-width: 440px;">
-  <div class="auth-box">
-  <div class="auth-brand"><?= htmlspecialchars($nama_situs) ?></div>
-  <h5 class="mb-4 text-center text-muted fw-normal">Login</h5>
-  <?php if (isset($_GET["daftar"])): ?>
-    <div class="alert alert-success">Pendaftaran berhasil, silakan login.</div>
-  <?php endif; ?>
-  <?php if ($error): ?>
-    <div class="alert alert-danger"><?= htmlspecialchars($error) ?></div>
-  <?php endif; ?>
-  <form method="post">
-    <div class="mb-3">
-      <label class="form-label">Email</label>
-      <input type="email" name="email" class="form-control" required>
+<body class="login-page">
+  <div class="login-row">
+    <div class="login-bg-col">
+      <img src="../uploads/login-bg.jpg" class="login-bg-img" alt="">
+      <a href="index.php" class="login-logo">
+        <img src="../uploads/logo.svg" class="login-logo-img" alt="Game Vault">
+        Game Vault
+      </a>
     </div>
-    <div class="mb-3">
-      <label class="form-label">Password</label>
-      <input type="password" name="password" class="form-control" required>
+    <div class="login-form-col">
+      <a href="index.php" class="login-close">×</a>
+      <div class="login-box">
+        <h2 class="login-title">Welcome back</h2>
+        <p class="login-footer">Belum punya akun? <a href="register.php">Daftar</a></p>
+        <?php if (isset($_GET["daftar"])): ?>
+          <div class="login-alert login-alert-success">Pendaftaran berhasil, silakan login.</div>
+        <?php endif; ?>
+        <?php if ($error): ?>
+          <div class="login-alert login-alert-danger"><?= htmlspecialchars($error) ?></div>
+        <?php endif; ?>
+        <form method="post" class="login-form">
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" required>
+          </div>
+          <button class="btn btn-login w-100">Log in</button>
+        </form>
+      </div>
     </div>
-    <button class="btn btn-primary w-100">Login</button>
-  </form>
-  <p class="mt-3">Belum punya akun? <a href="register.php">Daftar</a></p>
   </div>
-</div>
 </body>
 </html>

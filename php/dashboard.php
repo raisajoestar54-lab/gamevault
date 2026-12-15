@@ -52,6 +52,7 @@ $statistik = [
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dashboard Admin</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <link href="style.css" rel="stylesheet">
   <script src="app.js" defer></script>
   <style>
@@ -83,11 +84,9 @@ $statistik = [
   <div class="row g-3 mb-4">
     <?php foreach ($statistik as [$label, $angka]): ?>
       <div class="col-6 col-md-4">
-        <div class="card shadow-sm">
-          <div class="card-body">
-            <div class="stat-label"><?= htmlspecialchars($label) ?></div>
-            <div class="stat-angka"><?= htmlspecialchars($angka) ?></div>
-          </div>
+        <div class="stat-card">
+          <div class="stat-label"><?= htmlspecialchars($label) ?></div>
+          <div class="stat-angka"><?= htmlspecialchars($angka) ?></div>
         </div>
       </div>
     <?php endforeach; ?>

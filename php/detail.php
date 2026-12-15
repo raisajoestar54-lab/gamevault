@@ -1,12 +1,7 @@
 <?php
 require "koneksi.php";
 
-if (!isset($_SESSION["user_id"])) {
-    header("Location: login.php");
-    exit;
-}
-
-$user_id = $_SESSION["user_id"];
+$user_id = $_SESSION["user_id"] ?? null;
 $id = (int) ($_GET["id"] ?? 0);
 
 
@@ -56,9 +51,13 @@ $game_lain = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 
 
 $stmt = $conn->prepare("SELECT id FROM library WHERE user_id = ? AND game_id = ?");
-$stmt->bind_param("ii", $user_id, $id);
-$stmt->execute();
-$sudah_punya = $stmt->get_result()->num_rows > 0;
+if ($user_id !== null) {
+    $stmt->bind_param("ii", $user_id, $id);
+    $stmt->execute();
+    $sudah_punya = $stmt->get_result()->num_rows > 0;
+} else {
+    $sudah_punya = false;
+}
 ?>
 <!DOCTYPE html>
 <html lang="id" data-bs-theme="dark">
@@ -67,6 +66,7 @@ $sudah_punya = $stmt->get_result()->num_rows > 0;
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= htmlspecialchars($game["judul"]) ?> - Game Vault</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <link href="style.css" rel="stylesheet">
   <script src="app.js" defer></script>
 </head>
@@ -105,42 +105,41 @@ $sudah_punya = $stmt->get_result()->num_rows > 0;
       </div>
 
       <?php if (!empty($game["deskripsi"])): ?>
-      <div class="card mb-4">
-        <div class="card-body">
-          <div class="deskripsi-box" id="deskripsiBox">
-            <?= nl2br(htmlspecialchars($game["deskripsi"])) ?>
-            <?php if (strlen($game["deskripsi"]) > 300): ?>
-              <span class="deskripsi-sembunyi" id="deskripsiSembunyi" style="display:none;"><?= nl2br(htmlspecialchars($game["deskripsi"])) ?></span>
-              <a href="#" class="btn-readmore" id="btnReadMore" onclick="toggleDeskripsi(); return false;">Baca selengkapnya</a>
-            <?php endif; ?>
-          </div>
+      <div class="section-box mb-4">
+        <h5 class="section-title mb-2">Deskripsi</h5>
+        <hr class="section-divider">
+        <div class="section-content" id="deskripsiBox">
+          <?= nl2br(htmlspecialchars($game["deskripsi"])) ?>
+          <?php if (strlen($game["deskripsi"]) > 300): ?>
+            <span class="deskripsi-sembunyi" id="deskripsiSembunyi" style="display:none;"><?= nl2br(htmlspecialchars($game["deskripsi"])) ?></span>
+            <a href="#" class="btn-readmore" id="btnReadMore" onclick="toggleDeskripsi(); return false;">Baca selengkapnya</a>
+          <?php endif; ?>
         </div>
       </div>
       <?php endif; ?>
 
       <?php if (!empty($screenshots)): ?>
-      <div class="card mb-4">
-        <div class="card-body">
-          <h5 class="mb-3">Screenshot</h5>
-          <div id="carouselScreenshots" class="carousel slide" data-bs-ride="carousel">
-            <div class="carousel-inner">
-              <?php foreach ($screenshots as $idx => $ss): ?>
-                <div class="carousel-item<?= $idx === 0 ? " active" : "" ?>">
-                  <img src="<?= $ss ?>" class="d-block w-100 screenshot-img" alt="Screenshot <?= $idx + 1 ?>">
-                </div>
-              <?php endforeach; ?>
-            </div>
-            <?php if (count($screenshots) > 1): ?>
-              <button class="carousel-control-prev" type="button" data-bs-target="#carouselScreenshots" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Sebelumnya</span>
-              </button>
-              <button class="carousel-control-next" type="button" data-bs-target="#carouselScreenshots" data-bs-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Selanjutnya</span>
-              </button>
-            <?php endif; ?>
+      <div class="section-box mb-4">
+        <h5 class="section-title mb-2">Screenshot</h5>
+        <hr class="section-divider">
+        <div class="section-content" id="carouselScreenshots" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <?php foreach ($screenshots as $idx => $ss): ?>
+              <div class="carousel-item<?= $idx === 0 ? " active" : "" ?>">
+                <img src="<?= $ss ?>" class="d-block w-100 screenshot-img" alt="Screenshot <?= $idx + 1 ?>">
+              </div>
+            <?php endforeach; ?>
           </div>
+          <?php if (count($screenshots) > 1): ?>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselScreenshots" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Sebelumnya</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselScreenshots" data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Selanjutnya</span>
+            </button>
+          <?php endif; ?>
         </div>
       </div>
       <?php endif; ?>
@@ -163,15 +162,21 @@ $sudah_punya = $stmt->get_result()->num_rows > 0;
                 <input type="hidden" name="game_id" value="<?= $game["id"] ?>">
                 <button class="btn btn-success w-100">Beli Sekarang</button>
               </form>
+              <?php if (!in_array($game["id"], $_SESSION["cart"] ?? [], true)): ?>
+                <a href="keranjang.php?action=tambah&id=<?= $game["id"] ?>" class="btn btn-outline-primary w-100 mt-2">+ Tambah ke Keranjang</a>
+              <?php else: ?>
+                <span class="badge bg-info text-dark w-100 d-block">Di Keranjang</span>
+              <?php endif; ?>
             <?php endif; ?>
           </div>
         </div>
 
         <!-- Details -->
         <?php if (!empty($game["developer"]) || !empty($game["publisher"]) || !empty($game["tanggal_rilis"]) || !empty($game["genre"])): ?>
-        <div class="card mb-4">
-          <div class="card-body">
-            <h5 class="card-title mb-3">Details</h5>
+        <div class="section-box mb-4">
+          <h5 class="section-title mb-2">Details</h5>
+          <hr class="section-divider">
+          <div class="section-content">
             <table class="table table-borderless small">
               <?php if (!empty($game["developer"])): ?>
                 <tr><td>Developer</td><td class="text-end"><?= htmlspecialchars($game["developer"]) ?></td></tr>
@@ -192,9 +197,10 @@ $sudah_punya = $stmt->get_result()->num_rows > 0;
 
         <!-- System requirements -->
         <?php if (!empty($game["spek_min"]) || !empty($game["spek_rekomendasi"])): ?>
-        <div class="card mb-4">
-          <div class="card-body">
-            <h5 class="card-title mb-3">System Requirements</h5>
+        <div class="section-box mb-4">
+          <h5 class="section-title mb-2">System Requirements</h5>
+          <hr class="section-divider">
+          <div class="section-content">
             <ul class="nav nav-tabs" id="spekTab" role="tablist">
               <?php if (!empty($game["spek_min"])): ?>
                 <li class="nav-item" role="presentation">

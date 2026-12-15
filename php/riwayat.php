@@ -58,6 +58,7 @@ foreach ($rows as $r) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Riwayat Transaksi</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <link href="style.css" rel="stylesheet">
   <script src="app.js" defer></script>
 </head>
@@ -70,19 +71,15 @@ foreach ($rows as $r) {
 
   <div class="row g-3 mb-4">
     <div class="col-sm-6">
-      <div class="card shadow-sm">
-        <div class="card-body">
-          <div class="text-muted small">Total top-up</div>
-          <div class="fs-5 fw-bold text-success">Rp <?= number_format($total_topup, 0, ",", ".") ?></div>
-        </div>
+      <div class="stat-row">
+        <div class="text-muted small">Total top-up</div>
+        <div class="fs-5 fw-bold text-success">Rp <?= number_format($total_topup, 0, ",", ".") ?></div>
       </div>
     </div>
     <div class="col-sm-6">
-      <div class="card shadow-sm">
-        <div class="card-body">
-          <div class="text-muted small">Total belanja game</div>
-          <div class="fs-5 fw-bold text-danger">Rp <?= number_format($total_belanja, 0, ",", ".") ?></div>
-        </div>
+      <div class="stat-row">
+        <div class="text-muted small">Total belanja game</div>
+        <div class="fs-5 fw-bold text-danger">Rp <?= number_format($total_belanja, 0, ",", ".") ?></div>
       </div>
     </div>
   </div>

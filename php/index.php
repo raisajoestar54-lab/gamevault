@@ -1,8 +1,7 @@
 <?php
 require "koneksi.php";
-wajib_login();
 
-$user_id  = $_SESSION["user_id"];
+$user_id  = $_SESSION["user_id"] ?? null;
 $is_admin = ($_SESSION["role"] ?? "") === "admin";
 
 
@@ -69,24 +68,28 @@ $stmt->execute();
 $games = $stmt->get_result();
 
 
-$stmt = $conn->prepare("SELECT game_id FROM library WHERE user_id = ?");
-$stmt->bind_param("i", $user_id);
-$stmt->execute();
-$dimiliki = array_column($stmt->get_result()->fetch_all(MYSQLI_ASSOC), "game_id");
+$dimiliki = [];
+$wishlist_ids = [];
+if ($user_id !== null) {
+    $stmt = $conn->prepare("SELECT game_id FROM library WHERE user_id = ?");
+    $stmt->bind_param("i", $user_id);
+    $stmt->execute();
+    $dimiliki = array_column($stmt->get_result()->fetch_all(MYSQLI_ASSOC), "game_id");
 
-$stmt = $conn->prepare(
-    "SELECT game_id FROM wishlist WHERE user_id = ?"
-);
-$stmt->bind_param("i", $user_id);
-$stmt->execute();
+    $stmt = $conn->prepare(
+        "SELECT game_id FROM wishlist WHERE user_id = ?"
+    );
+    $stmt->bind_param("i", $user_id);
+    $stmt->execute();
 
-$wishlist_ids = array_map(
-    "intval",
-    array_column(
-        $stmt->get_result()->fetch_all(MYSQLI_ASSOC),
-        "game_id"
-    )
-);
+    $wishlist_ids = array_map(
+        "intval",
+        array_column(
+            $stmt->get_result()->fetch_all(MYSQLI_ASSOC),
+            "game_id"
+        )
+    );
+}
 ?>
 <!DOCTYPE html>
 <html lang="id" data-bs-theme="dark">
@@ -95,6 +98,7 @@ $wishlist_ids = array_map(
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Game Vault</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <link href="style.css" rel="stylesheet">
   <script src="app.js" defer></script>
 </head>
@@ -113,6 +117,16 @@ $wishlist_ids = array_map(
   <?php if ($flash): ?>
     <div class="alert alert-<?= $flash["tipe"] === "danger" ? "danger" : "success" ?>" <?= $flash["tipe"] === "danger" ? "" : "data-hilang" ?>>
       <?= htmlspecialchars($flash["pesan"]) ?>
+    </div>
+  <?php endif; ?>
+
+  <?php
+    $flash_cart = $_SESSION["flash_cart"] ?? null;
+    unset($_SESSION["flash_cart"]);
+  ?>
+  <?php if ($flash_cart): ?>
+    <div class="alert alert-<?= $flash_cart["tipe"] ?>" data-hilang>
+      <?= htmlspecialchars($flash_cart["pesan"]) ?>
     </div>
   <?php endif; ?>
 
@@ -213,7 +227,13 @@ $wishlist_ids = array_map(
                   <button type="submit" class="btn btn-outline-danger btn-sm">♡ Wishlist</button>
                 </form>
               <?php endif; ?>
+
+            <?php if (!in_array((int) $g["id"], $_SESSION["cart"] ?? [], true)): ?>
+              <a href="keranjang.php?action=tambah&id=<?= (int) $g["id"] ?>" class="btn btn-sm btn-outline-primary">+ Keranjang</a>
+            <?php else: ?>
+              <span class="badge bg-info text-dark">Di Keranjang</span>
             <?php endif; ?>
+          <?php endif; ?>
 
             <?php if ($is_admin): ?>
               <span class="ms-auto d-flex gap-1">

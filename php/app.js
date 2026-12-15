@@ -72,33 +72,4 @@ document.addEventListener("DOMContentLoaded", function () {
   var pertama = document.querySelector(".auth-box input");
   if (pertama) pertama.focus();
 
-  var kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-
-  if (!kurangiGerak) {
-    document.addEventListener("click", function (e) {
-      var tombol = e.target.closest(".btn");
-      if (!tombol || tombol.disabled || tombol.classList.contains("btn-link")) return;
-      var kotak = tombol.getBoundingClientRect();
-      var d = Math.max(kotak.width, kotak.height);
-      var x = e.detail === 0 ? kotak.width / 2 : e.clientX - kotak.left;    // klik lewat keyboard: dari tengah
-      var y = e.detail === 0 ? kotak.height / 2 : e.clientY - kotak.top;
-      var r = document.createElement("span");
-      r.className = "ripple";
-      r.style.width = r.style.height = d + "px";
-      r.style.left = (x - d / 2) + "px";
-      r.style.top = (y - d / 2) + "px";
-      tombol.appendChild(r);
-      setTimeout(function () { r.remove(); }, 600);
-    });
-  }
-
-
-  document.querySelectorAll(".card.h-100").forEach(function (kartu) {
-    kartu.addEventListener("mousemove", function (e) {
-      var k = kartu.getBoundingClientRect();
-      kartu.style.setProperty("--mx", (e.clientX - k.left) + "px");
-      kartu.style.setProperty("--my", (e.clientY - k.top) + "px");
-    });
-  });
 });
